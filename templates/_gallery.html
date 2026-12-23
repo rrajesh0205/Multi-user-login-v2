@@ -1,0 +1,11 @@
+{% with images=article.images.all %}
+{% if images %}
+<figure class="post-gallery reveal">
+  {% for item in images %}
+  <a href="{{ item.image.url }}" data-fancybox="post-{{ article.pk }}">
+    <img src="{{ item.image.url }}" alt="{{ article.title }}, image {{ forloop.counter }}">
+  </a>
+  {% endfor %}
+</figure>
+{% endif %}
+{% endwith %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<main id="main">
+
+  <!-- ===================== On the desk ===================== -->
+  {% for article in object_list|dictsortreversed:"created_at" %}
+  <section class="section desk" id="desk" aria-labelledby="desk-title">
+    <div class="wrap desk-grid">
+      <div class="desk-copy reveal">
+        <p class="kicker">{{ article.created_at }}</p>
+        <h2 id="desk-title"><a href="{% url 'detail' article.pk %}">{{ article.title }}</a></h2>
+        <p class="desk-note">
+          {{ article.body }}
+        </p>
+        <a class="textlink" href="{% url 'detail' article.pk %}">Continue reading
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+      {% include '_gallery.html' %}
+    </div>
+  </section>
+  <hr>
+  {% endfor %}
+</main>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<main id="main">
+  <article>
+    <!-- Article header -->
+    <header class="article-header">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+        </nav>
+        <h1 class="article-title">{{ article.title }}</h1>
+        {{ article.body }}
+        <center>
+          <br>
+          <div class="wrap lead-wrap" style="max-width:52rem;">
+            {% include '_gallery.html' %}
+          </div>
+        </center>
+        <br><br>
+        <form method="post">
+          {% csrf_token %}
+          <p>Are you sure you want to delete ?</p>
+          <input type="submit" value="Delete this post." style="color:crimson"/>
+          <!-- Cancel is a plain link so it can never submit the delete form -->
+          <a href="{% url 'home' %}">No, I don't want to delete</a>
+        </form>
+      </div>
+  </article>
+</main>
+{% endblock %}
+</body>
+
+</html>

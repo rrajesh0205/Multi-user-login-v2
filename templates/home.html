@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<main id="main">
+  <article>
+    {% for article in object_list|dictsortreversed:"created_at" %}
+    <!-- Article header -->
+    <!-- ===================== Featured essay ===================== -->
+    <section class="section featured" aria-labelledby="featured-title">
+      <div class="wrap featured-grid">
+        {% include '_gallery.html' %}
+
+        <div class="featured-body reveal">
+          <p class="kicker">{{ article.created_at }}</p>
+          <h3 id="featured-title"><a href="{% url 'detail' article.pk %}">{{ article.title }}</a></h3>
+          <blockquote class="featured-quote">
+            {{ article.body }}
+          </blockquote>
+          <a class="textlink" href="{% url 'detail' article.pk %}">Continue reading
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prev / next -->
+
+    <nav class="post-nav" aria-label="More essays">
+      <a class="prev" href="{% url 'article_edit' article.pk %}">
+        <span class="dir">Edit →</span>
+        <span class="t">Edit this post.</span>
+      </a>
+      <a class="next" href="{% url 'delete' article.pk %}">
+        <span class="dir">Delete →</span>
+        <span class="t">Delete this post.</span>
+      </a>
+    </nav>
+
+    <!-- Author box -->
+    <aside class="author-box" aria-label="About the author">
+      <div>
+        <span class="eyebrow">Written by</span>
+        <h3>{{ user.first_name|title}} {{user.last_name|title}}</h3>
+        <p>Posted on &nbsp; : {{ article.created_at }}</p>
+        <p>Updated on : {{ article.updated_at }}</p>
+        <a class="textlink" href='reading'>More posts...
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <hr>
+    {% endfor %}
+  </article>
+  {% endblock %}

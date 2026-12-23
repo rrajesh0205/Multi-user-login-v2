@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+  <main id="main">
+    <article>
+      <!-- Article header -->
+      <header class="article-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+
+          </nav>
+
+          <h1 class="article-title">{{ article.title }}</h1>
+          <div class="article-byline">
+            <span class="dot" aria-hidden="true"></span>
+            <span>{{ article.created_at }}</span>
+            <span class="dot" aria-hidden="true"></span>
+          </div>
+        </div>
+        <!-- Lead image -->
+        <div class="wrap lead-wrap" style="max-width:52rem;">
+          {% include '_gallery.html' %}
+        </div>
+
+        <!-- Body -->
+        <div class="prose">
+          <p>{{ article.body }}</p>
+        </div>
+
+        <!-- Prev / next -->
+        <nav class="post-nav" aria-label="More essays">
+          <a class="prev" href="{% url 'article_edit' article.pk %}">
+            <span class="dir">Edit →</span>
+            <span class="t">Edit this post.</span>
+          </a>
+          <a class="next" href="{% url 'delete' article.pk %}">
+            <span class="dir">Delete →</span>
+            <span class="t">Delete this post.</span>
+          </a>
+        </nav>
+
+        <!-- Author box -->
+        <aside class="author-box" aria-label="About the author">
+          <div>
+            <span class="eyebrow">Written by</span>
+            <h3>Rajesh Ramamoorthy</h3>
+            <p>Posted on : {{ article.created_at }}
+            <p>{% if article.updated_at != article.created_at %} Post updated on : {{ article.updated_at }} {% endif %}
+            </p>
+          </div>
+        </aside>
+        <hr>        
+      </header>
+    </article>
+  </main>
+
+  <script src="{%static 'js/vendor/bootstrap.bundle.min.js' %}"></script>
+  <script src="{%static 'css/js/main.js' %}"></script>
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="{% static 'jquery.fancybox.min.js' %}"></script>
+
+  <script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+    data-cf-beacon='{"version":"2024.11.0","token":"1aea4905526a46c1a4fc9bc1d0e89a42","r":1,"spa":2}'
+    crossorigin="anonymous"></script>
+{%endblock%}
+</body>
+</html>
