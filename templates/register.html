@@ -88,42 +88,8 @@
 										<div class="form-group">
 											<form class="contact-form" action ="register" method="post">
 											{% csrf_token %}
-											<input type="text" class="form-control" name="first_name" required placeholder="First Name" />
-										</div>
-									</div>
-									
-									<div class="col-md-6">
-										<div class="form-group">
-											<input type="text" class="form-control" name="last_name" required placeholder="Last Name" />
-										</div>
-									</div>
-
-									<div class="col-md-6">
-										<div class="form-group">
-											<input type="text" class="form-control" name="email" required placeholder="Eg: example@xyz.com" />
-										</div>
-									</div>
-
-									<div class="col-md-6">
-										<div class="form-group">
-											<input type="text" class="form-control" name="username" required placeholder="Username" />
-										</div>
-									</div>
-									
-									<div class="col-md-6">
-										<div class="form-group">
-											<input type="password" class="form-control" name="password1" required placeholder="Password" />
-										</div>
-									</div>
-
-									<div class="col-md-6">
-										<div class="form-group">
-											<input type="password" class="form-control" name="password2" required placeholder="Password Again" />
-										</div>
-									</div>
-									<div class="col-md-12">
-										<div class="form-group">
-											<input type="submit" value="Register" class="btn btn-primary btn-submit">
+											    {{ form.as_p }}
+											<button type="submit">Register</button>
 										</div>
 									</form>
 									</div>
