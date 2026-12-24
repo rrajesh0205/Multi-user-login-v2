@@ -17,6 +17,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from articles.views import protected_media
 
 
 urlpatterns = [
@@ -25,5 +26,6 @@ urlpatterns = [
     path('', include('articles.urls')),
 ]
 
-urlpatterns = urlpatterns + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Uploaded images go through an ownership check instead of being served openly
+urlpatterns += [path('media/<path:path>', protected_media, name='protected_media')]
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

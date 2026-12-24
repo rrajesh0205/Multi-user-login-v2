@@ -25,7 +25,7 @@ load_dotenv(os.path.join(BASE_DIR, '.env'))
 # See https://docs.djangoproject.com/en/2.0/howto/deployment/checklist/
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', '1') == '1'
+DEBUG = os.environ.get('DEBUG', '0') == '1'
 
 # Real key comes from the environment; the fallback only exists for local debug runs.
 SECRET_KEY = 'local-debug-only' if DEBUG else os.environ['SECRET_KEY']
@@ -33,12 +33,11 @@ SECRET_KEY = 'local-debug-only' if DEBUG else os.environ['SECRET_KEY']
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    ]
+]
 
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:8000',
 ]
-
 
 
 # Application definition
@@ -52,6 +51,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'registerapp',
     'articles',
+    'axes',
+
 ]
 
 MIDDLEWARE = [
@@ -63,6 +64,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.LoginRequiredMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'axes.middleware.AxesMiddleware',
 ]
 
 ROOT_URLCONF = 'blog.urls'
@@ -104,6 +106,11 @@ else:
         }
     }
 
+
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
 
 # Password validation
 # https://docs.djangoproject.com/en/2.0/ref/settings/#auth-password-validators

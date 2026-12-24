@@ -1,7 +1,9 @@
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.core.files.storage import default_storage
+from django.http import FileResponse, Http404
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
-from .models import Article
+from .models import Article, ArticleImage
 from .forms import PostForm
 
 
@@ -69,3 +71,17 @@ class ArticleReadingView(ListView):
 
     def get_queryset(self):
         return Article.objects.filter(author=self.request.user).prefetch_related('images')
+
+
+# Serve an uploaded image only to the user who owns the post it belongs to
+def protected_media(request, path):
+    owns_it = (
+        ArticleImage.objects.filter(image=path, article__author=request.user).exists()
+        or Article.objects.filter(img=path, author=request.user).exists()
+    )
+    if not owns_it or not default_storage.exists(path):
+        raise Http404
+
+    response = FileResponse(default_storage.open(path, 'rb'))
+    response['Cache-Control'] = 'private, no-store'
+    return response
