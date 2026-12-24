@@ -919,9 +919,15 @@ input[type="submit"]:hover {
   /*border: 2px solid #fff; /* Separates the overlapping edges cleanly */
   border: 1rem solid white;
   box-sizing: border-box;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 2px 4px 12px rgba(0,0,0,.08);
+  /*box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);*/
   transition: transform 0.25s ease;
  }
+
+.post-gallery a:hover {
+  box-shadow: 2px 4px 12px rgba(0,0,0,.16);
+}
+
 
 /* 1st image sits cleanly on top */
 .post-gallery a:nth-child(1) {

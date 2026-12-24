@@ -20,7 +20,7 @@
         <form method="post">
           {% csrf_token %}
           <p>Are you sure you want to delete ?</p>
-          <input type="submit" value="Delete this post." style="color:crimson"/>
+          <input type="submit" value="Delete this post."/>
           <!-- Cancel is a plain link so it can never submit the delete form -->
           <a href="{% url 'home' %}">No, I don't want to delete</a>
         </form>
