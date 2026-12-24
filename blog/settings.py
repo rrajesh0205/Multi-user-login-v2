@@ -12,9 +12,13 @@ https://docs.djangoproject.com/en/2.0/ref/settings/
 import os
 
 import dj_database_url
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Read local secrets from .env (never committed to Git).
+load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 
 # Quick-start development settings - unsuitable for production
@@ -95,7 +99,7 @@ else:
             'ENGINE': 'django.db.backends.postgresql',
             'NAME': 'blog-version1.2',
             'USER': 'postgres',
-            'PASSWORD': 'Longines2',
+            'PASSWORD': os.environ.get('DB_PASSWORD', ''),
             'HOST': 'localhost'
         }
     }
