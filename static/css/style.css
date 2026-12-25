@@ -534,7 +534,7 @@ hr {
   background: var(--band-2);
   border-radius: 3px;
   overflow: hidden;
-  box-shadow: 0 30px 50px -34px rgba(35, 33, 28, .55);
+  box-shadow: 0 30px 50px -34px rgba(35, 33, 28, .55);  
 }
 
 .portrait img {
@@ -544,7 +544,8 @@ hr {
   height: 100%;
   object-fit: cover;
   filter: saturate(.92) contrast(.98);
-  }
+  border: 2px solid #E8E4D9;
+}
 
 .portrait figcaption {
   position: absolute;
@@ -1226,6 +1227,7 @@ hr {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+
   }
 }
 
@@ -1671,53 +1673,21 @@ form label {
   font-size: 14px;
 }
 
-form input[type="text"],
-form input[type="password"] {
-  display: block;
-  width: 240px;
-  margin-bottom: 16px; /* Adds space between Username and Password */
-  background-color: #ffffff;
-  color: #222222;
-  border: 1px solid #333333;
-  padding: 8px 12px;
-  box-sizing: border-box;
-}
 input[type="text"],
 [type="password"],
 [type="email"] {
-  background-color: #ffffff; /* Clean white background instead of dark gray */
-  color: #222222;            /* Dark text color */
-  border: 1px solid #333333; /* Crisp border matching your buttons */
-  padding: 8px 12px;         /* Adds comfortable inner spacing */
-  font-size: 14px;
-  font-family: inherit;      /* Matches your page font */
-  width: 240px;              /* Adjust width as needed */
+  display: block;
+  margin-bottom: 16px;  /* Adds space between Username and Password */
+  background-color: #ffffff;  /* Clean white background instead of dark gray */
+  color: #222222;   /* Dark text color */
+  padding: 8px 12px;  /* Adds comfortable inner spacing */
+  font-size: 16px;
+  font-family: inherit; /* Matches your page font */
+  width: 280px; /* Adjust width as needed */
   box-sizing: border-box;
+  border: 1px solid #333333;  /* Crisp border matching your buttons */
   outline: none;
-  transition: border-color 0.2s ease;
-}
-
-  /*font-family: var(--sans);
-  font-size: .9rem;
-  font-weight: 600;
-  letter-spacing: .01em;
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .72rem 1.3rem;
-  border-radius: 2px;
-  border: 1px solid var(--ink);
-  cursor: pointer;
-  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
-  text-decoration: none;*/
-  /*
-  margin-top: 5px;
-  width: 100%;
-  font-size: inherit;
-  font-weight: 400;
-  height: 50px;
-  text-align: left;
-  font-family: inherit;*/
+  transition: border-color 0.2s ease-in-out;
 }
 
 textarea {
@@ -1725,7 +1695,7 @@ textarea {
   width: 100%;
   font-size: inherit;
   font-weight: 400;
-  height: 250 px;
+  height: 250px;
   text-align: left;
   font-family: inherit;
   white-space: pre-line;
@@ -1733,10 +1703,12 @@ textarea {
 
 
 input[type="submit"],
-[type="button"], button[type="submit"] {
+[type="button"],
+button[type="submit"] {
   font-family: var(--sans);
   font-size: .9rem;
   font-weight: 600;
+  width: 280px;
   letter-spacing: .01em;
   display: inline-flex;
   align-items: center;
@@ -1891,4 +1863,99 @@ input[type="button"]:hover {
   .desk-grid .post-gallery {
     order: -1;
   }
+}
+
+/* Form & Django error alignment */
+.errorlist,
+form .errorlist,
+.form-errors,
+.field-error,
+.help-block.error {
+  list-style: none;
+  margin: 0 0 .85rem;
+  padding: 0;
+  width: 280px;
+  max-width: 100%;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: .88rem;
+  line-height: 1.45;
+  color: #9e3b2b;
+}
+
+.errorlist li {
+  margin: 0 0 .35rem;
+}
+
+/* If the centered message below Password is a <p>, <span>, <small>, or <div> */
+form .error-message,
+form .non-field-errors,
+form p[style*="text-align: center"],
+form div[style*="color: red"],
+form p[style*="color: red"] {
+  width: 280px;
+  max-width: 100%;
+  text-align: left !important;
+  margin: -.4rem 0 .9rem !important;
+  font-family: var(--sans);
+  font-size: .88rem;
+  line-height: 1.45;
+  color: #9e3b2b !important;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 280px;
+}
+
+.login-form .errorlist,
+.login-form .login-error {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #b00020;
+}
+
+.login-form .errorlist li {
+  margin: 0 0 0.25rem;
+}
+
+/* Equal vertical spacing between Username, Password, Login, and Signup */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem; /* change to 12px / 20px / 1.25rem as desired */
+  max-width: 280px;
+}
+
+.login-form > p {
+  margin: 0;
+  width: 100%;
+}
+
+.login-form label {
+  margin-bottom: 0.35rem;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"],
+.login-form input[type="email"],
+.login-form input[type="submit"],
+.login-form input[type="button"],
+.login-form button[type="submit"] {
+  margin: 0;
+  width: 100%;
+}
+
+.login-form .errorlist,
+.login-form .login-error {
+  margin: 0;
 }

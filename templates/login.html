@@ -11,22 +11,19 @@
 
 			</h1>
 			<p class="intro-bio">
-			<form method="post" enctype="multipart/form-data">
+			<form method="post" enctype="multipart/form-data" class="login-form">
 				{% csrf_token %}
-				{{ form.as_p}}
-				{% if form.errors %}<p role="alert" style="margin-left:156px;color:#b00020">Wrong username or
-					password.
-					Please
-					try again.</p>{% endif %}
+				{{ form.as_p }}
+				{% if form.errors %}
+				<p role="alert" class="login-error">Wrong username or password. Please try again.</p>
+				{% endif %}
 				<input type="submit" value="Login">
-				<p class="intro-hello">Need an Account...</p>
-				<p class="intro-hello">Register here.</p>
-				<input type="button" value="Register" onclick="window.location.href='register'">
+				<input type="button" value="Signup" onclick="window.location.href='register'">
 			</form>
 			</p>
 		</div>
 		<figure class="portrait reveal">
-			<img src="{% static 'post-lead.jpg' %}" alt="Portrait of Nora Ashby, the writer behind Quill" width="600"
+			<img src="{% static 'post-lead.gif' %}" alt="Portrait of Nora Ashby, the writer behind Quill" width="600"
 				height="750" loading="eager">
 		</figure>
 	</div>
